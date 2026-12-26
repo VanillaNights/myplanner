@@ -1,0 +1,193 @@
+@import "tailwindcss";
+* {box-sizing: border-box;}
+@theme {
+    --font-harmattan: "Harmattan", sans-serif;
+    --font-jomhuria: "Jomhuria", cursive;
+}
+:root {
+  --background: #f4f5f7;
+  --primary: #6e7fa2;
+  --accent: #8297c1;
+}
+@theme {
+    --color-text: #08090a;
+    --color-background: #f4f5f7;
+    --color-primary: #6e7fa2;
+    --color-secondary: #acb8d0;
+    --color-accent: #8297c1;
+}
+body {
+    min-height: 100vh; display: flex; justify-content: center; align-items: center;
+    background:
+        radial-gradient(
+        ellipse at top,
+        color-mix(in srgb, var(--accent) 16%, transparent),
+        transparent 58%
+        ),
+        var(--background);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.header-btn { /*no width here*/
+    @apply rounded-lg transition-all duration-150 font-jomhuria text-xl/3 h-10;
+    border: 1px solid color-mix(in srgb, var(--primary) 22%, transparent);
+    background-color: color-mix(in srgb, var(--primary) 12%, white);
+}
+.hoverEffect:hover {
+    background-color: color-mix(in srgb, var(--primary) 25%, white);
+}
+.hide-scrollbar {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* Old Edge */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+    display: none; /* Chrome, Safari */
+}
+
+/* GRID TABLE **************************************************************************/
+.empty-month-days-style {
+    @apply border h-40 rounded-lg bg-white;
+    border: 1px solid color-mix(in srgb, var(--primary) 22%, transparent);
+}
+.month-view-style {
+    @apply border h-40 rounded-lg font-harmattan pt-1 pr-3 text-primary;
+    border: 1px solid color-mix(in srgb, var(--primary) 22%, transparent);
+    background-color: color-mix(in srgb, var(--primary) 12%, white);
+    transition: 
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+.month-view-style:hover {
+    background-color: color-mix(in srgb, var(--primary) 25%, white);
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .month-view-style:hover, .element:focus-visible {
+    transform: scale(1.001);
+  }
+}
+.grid-headers {
+    @apply rounded-lg text-center font-jomhuria text-2xl;
+}
+#month-view-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-rows: 40px;
+    grid-auto-rows: 10rem;
+    height: auto;
+    max-height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+}
+#month-view {
+    min-height: 0;
+    overflow: hidden;
+}
+.empty-month-days-style,
+.month-view-style {
+    min-width: 0;
+    min-height: 10rem;
+    height: 10rem;
+}
+.month-view-style {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    --month-day-background: color-mix(in srgb, var(--primary) 12%, white);
+    background-color: var(--month-day-background);
+}
+.month-view-style.current-day {
+    background-color: var(--accent);
+    background-color: color-mix(in srgb, var(--accent) 28%, white);
+    box-shadow: inset 0 0 0 2px var(--accent);
+}
+.month-view-style.current-day .month-day-number {
+    font-weight: 700;
+}
+.month-day-number {
+    flex: none;
+    font-size: 1.25rem;
+    line-height: 1.25;
+}
+.month-day-events {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    font-size: 0.875rem;
+    line-height: 1.25;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.month-day-events::-webkit-scrollbar {
+    display: none;
+}
+.month-day-events.has-more::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1.25rem;
+    content: "···";
+    text-align: center;
+    line-height: 1.25rem;
+    color: var(--primary);
+    background: linear-gradient(transparent, var(--month-day-background));
+    pointer-events: none;
+}
+.month-event-title::before {
+    content: "•";
+    margin-inline-end: 0.35rem;
+}
+
+/*add0event-sheet-style*/
+.add-event-sheet-style {
+    @apply flex justify-around items-center w-full rounded-lg cursor-text font-harmattan text-lg text-center;
+    border: 2px solid color-mix(in srgb, var(--primary) 22%, transparent);
+}
+.add-event-sheet-style::placeholder {
+    @apply font-jomhuria text-center text-2xl;
+}
+.add-event-sheet-each-btn {
+    @apply w-30 h-8 rounded-md font-jomhuria text-xl pt-1 cursor-pointer;
+    border: 1px solid color-mix(in srgb, var(--primary) 22%, transparent);
+    background-color: color-mix(in srgb, var(--primary) 12%, white);
+}
+
+/* CALENDER STYLES*/
+.popup-grid-cells-style {
+    @apply text-center rounded-sm text-[13px] text-primary/80 h-6;
+
+}
+.popup-grid-cells-empty-style {
+    @apply rounded-sm bg-white;
+}
+.calender-header-controls-style {
+    @apply w-10 h-6 cursor-pointer rounded-sm;
+    transition: 
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+.calender-header-controls-style:hover {
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .calender-header-controls-style:hover, .element:focus-visible {
+    transform: scale(1.001);
+  }
+}
+#close-btn-popup:hover{
+    opacity: 70%;
+}
+#close-btn-popup:active {
+    opacity: 40%;
+}
+
+/* Notes and Tasks **********************************************/
+.note-task-style {
+    @apply bg-white rounded-lg p-4 shadow-[0_35px_35px_rgba(0,0,0,0.2)];
+}
